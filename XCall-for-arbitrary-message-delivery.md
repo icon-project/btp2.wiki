@@ -58,10 +58,32 @@ With this design, a user doesn't need to know about cryptographical stuff but us
 
 ## Scenario
 
-![XCall Diagram TX1](https://github.com/icon-project/btp2/assets/41312340/31874f14-ef67-4045-b8f1-1e884078ffa0)
+Sending a two-way message to B network from A.
+**C1**: service contract in network A
+**C2**: service contract in network B
 
-![XCall Diagram TX2](https://github.com/icon-project/btp2/assets/41312340/fdd55980-d3ff-49e7-b3cc-e60ef92be988)
+### Sending a message
 
-![XCall Diagram TX3](https://github.com/icon-project/btp2/assets/41312340/2cd9d84e-a422-43dc-a371-b1d3fa7c758a)
+![XCall Diagram TX1](https://github.com/icon-project/btp2/assets/41312340/426b938a-a31f-4537-8fd5-db5faa932376)
+
+### Deliver a message
+
+When the message arrives at the destination chain, then the XCall emits a "CallMessage" event.
+The event includes BTP Addresses of the source and destination and the serial number of the message from the source.
+When it executes the call, it should use the request ID in the event.
+
+![XCall Diagram TX2](https://github.com/icon-project/btp2/assets/41312340/cf20d235-7784-4260-9ad7-d403eda8d2e6)
+
+If the delivered message is a two-way message, then it would send a response.
+And the XCall from the source chain should emit "ResponseMessage" if it receives the result.
+If it fails, then it also emits "RollbackMessage" to let the user knows that he needs to handle rollback data.
+
+### Handle rollback
+
+When the delivery has failed, then XCall of the source chain emits a "RollbackMessage" event with the serial number of the message.
+Then anybody can process this rollback with the serial number. It delivers a rollback message to the original sender like other messages.
+The only difference is that the sender is "XCALL" in the source chain.
+
+![XCall Diagram TX3](https://github.com/icon-project/btp2/assets/41312340/7be7c73e-8295-4c7a-a17a-74f7bbebe7ce)
 
 
