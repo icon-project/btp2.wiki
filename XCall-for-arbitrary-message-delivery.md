@@ -1,4 +1,4 @@
-# Inroduction
+# Introduction
 
 XCall is a BTP service for arbitrary message delivery without any authentication.
 
@@ -57,5 +57,11 @@ With this design, a user doesn't need to know about cryptographical stuff but us
 # Design
 
 ## Scenario
+
+![XCall Diagram TX1](https://github.com/icon-project/btp2/assets/41312340/31874f14-ef67-4045-b8f1-1e884078ffa0)
+
+![XCall Diagram TX2](https://github.com/icon-project/btp2/assets/41312340/fdd55980-d3ff-49e7-b3cc-e60ef92be988)
+
+![XCall Diagram TX3](https://github.com/icon-project/btp2/assets/41312340/2cd9d84e-a422-43dc-a371-b1d3fa7c758a)
 
 
