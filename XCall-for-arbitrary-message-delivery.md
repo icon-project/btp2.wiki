@@ -8,8 +8,8 @@ To add the service to the BTP network, besides implementing service logic, it al
 
 # Resolution
 
-To skip the verification of codes and solve fee payment problems, the user needs to pay the fee for executing service logic.
-The followings are proposed designs.
+To remove the verification of codes and solve fee payment problems, the user pays the fee for executing service logic.
+The followings are proposed designs for it.
 
 ## User pays for all transactions
 
