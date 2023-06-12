@@ -64,6 +64,12 @@ Sending a two-way message to B network from A.
 
 ### Sending a message
 
+The user sends a transaction to send specific messages with the fee specified by BTP Network Operator.
+If the contract calls `sendCallMessage`, then it gets the serial number of the messages on return.
+Then it waits for the event of message arrival with the serial number at the target blockchain.
+
+Actual message delivery would be handled by the relays after the transaction finalization.
+
 ![XCall Diagram TX1](https://github.com/icon-project/btp2/assets/41312340/426b938a-a31f-4537-8fd5-db5faa932376)
 
 ### Deliver a message
