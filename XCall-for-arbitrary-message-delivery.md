@@ -66,6 +66,7 @@ Sending a two-way message to B network from A.
 
 The user sends a transaction to send specific messages with the fee specified by BTP Network Operator.
 If the contract calls `sendCallMessage`, then it gets the serial number of the messages on return.
+Otherwise, it should check the "CallMessageSent" event to get the serial number.
 Then it waits for the event of message arrival with the serial number at the target blockchain.
 
 Actual message delivery would be handled by the relays after the transaction finalization.
