@@ -71,15 +71,16 @@ Then it waits for the event of message arrival with the serial number at the tar
 
 Actual message delivery would be handled by the relays after the transaction finalization.
 
-![XCall Diagram TX1](https://github.com/icon-project/btp2/assets/41312340/426b938a-a31f-4537-8fd5-db5faa932376)
+![XCall Diagram TX1](https://github.com/icon-project/btp2/assets/41312340/782fd2f6-e6a3-4e87-9774-d931305c55e4)
+
 
 ### Deliver a message
 
 When the message arrives at the destination chain, then the XCall emits a "CallMessage" event.
 The event includes BTP Addresses of the source and destination and the serial number of the message from the source.
-When it executes the call, it should use the request ID in the event.
+When it executes the call, it should use the request ID and data in the event.
 
-![XCall Diagram TX2](https://github.com/icon-project/btp2/assets/41312340/cf20d235-7784-4260-9ad7-d403eda8d2e6)
+![XCall Diagram TX2](https://github.com/icon-project/btp2/assets/41312340/a7caa0ea-959c-4007-b420-9b9103434a40)
 
 If the delivered message is a two-way message, then it would send a response.
 And the XCall from the source chain should emit "ResponseMessage" if it receives the result.
