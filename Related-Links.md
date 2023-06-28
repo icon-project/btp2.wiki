@@ -1,5 +1,6 @@
 # Documents
 * [ICON Docs - Sending a message with xCall](https://docs.icon.community/cross-chain-communication/xcall/sending-a-message-with-xcall)
+* [ICON Docs - Sending a message with xCall (using rollback)](https://docs.icon.community/cross-chain-communication/xcall/sending-a-message-with-xcall-using-rollback)
 
 # Libraries
 * [javaee-scorex](https://github.com/icon-project/javaee-scorex) -
